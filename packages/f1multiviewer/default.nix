@@ -3,8 +3,8 @@ let
   multiviewerZip = pkgs.runCommand "multiviewer" {
     buildInputs = [ pkgs.unzip ];
     zip_file = pkgs.fetchurl {
-      url = "https://releases.multiviewer.app/v/2.16.0/1/V6gxQ_N02iZSeJHm97RdLE0uc2SCkt9n/MultiViewer-linux-x64-2.16.0.zip";
-      hash = "sha256-fCFk+edKDnv5ngwzXaoAenDkqw8UhMBAMoCJWfj+toU=";
+      url = "https://releases.multiviewer.app/v/2.18.0/1/vvG6K-ckictuugX-pvhsAyuahlOGW1f_/MultiViewer-linux-x64-2.18.0.zip";
+      hash = "sha256-cjEq1iB8ax3weoXH13faLlFyEVcs2b6oP4qde4GMO20=";
     };
 
   } ''
