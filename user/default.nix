@@ -41,6 +41,7 @@ in
     babashka
     difftastic
     calibre
+    koreader
   ];
 
   programs.chromium = {
