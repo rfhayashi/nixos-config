@@ -6,6 +6,7 @@
     defaultProvider = "openai";
     defaultModel = "openai/gpt-6-sol";
     rewrite.model = "openai/gpt-5.5";
+    chat.defaultTrust = true;
     plugins.install = [
       "caveman"
     ];
