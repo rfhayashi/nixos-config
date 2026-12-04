@@ -23,6 +23,9 @@ in
 
   imports = [ ./modules ./config ];
 
+  # GNOME handles the power button itself while a desktop session is running.
+  dconf.settings."org/gnome/settings-daemon/plugins/power".power-button-action = "nothing";
+
   home.packages = with pkgs; [
     vlc
     discord

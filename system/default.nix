@@ -40,6 +40,8 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
   services.gnome.gcr-ssh-agent.enable = false;
+  # Ignore accidental power-button presses outside desktop sessions, too.
+  services.logind.settings.Login.HandlePowerKey = "ignore";
   rfhayashi.i3.enable = true;
   programs.hyprland.enable = true;
 
