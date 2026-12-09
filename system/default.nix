@@ -83,6 +83,26 @@
     [ "nix-command" "flakes" ];
   nix.settings.trusted-users = [ "root" "${config.metadata.username}" ];
 
+  # Substitution runs in the nix daemon, and the daemon only receives settings
+  # (never environment variables) from clients, so the S3 credentials for the
+  # monorepo cache's R2 bucket have to be in the daemon's own environment.
+  # They are kept as a rendered env file so nothing lands in the world-readable
+  # store; the `-` prefix keeps the daemon starting even if the file is
+  # missing, which costs cache hits instead of breaking nix entirely.
+  sops.age.keyFile = "${config.metadata.homeDir}/.config/sops/age/keys.txt";
+  sops.defaultSopsFile = ../secrets.yaml;
+  sops.secrets."r2/nix-cache/AWS_ACCESS_KEY_ID" = { };
+  sops.secrets."r2/nix-cache/AWS_SECRET_ACCESS_KEY" = { };
+  sops.templates."r2-nix-cache.env" = {
+    content = ''
+      AWS_ACCESS_KEY_ID=${config.sops.placeholder."r2/nix-cache/AWS_ACCESS_KEY_ID"}
+      AWS_SECRET_ACCESS_KEY=${config.sops.placeholder."r2/nix-cache/AWS_SECRET_ACCESS_KEY"}
+    '';
+    restartUnits = [ "nix-daemon.service" ];
+  };
+  systemd.services.nix-daemon.serviceConfig.EnvironmentFile =
+    "-${config.sops.templates."r2-nix-cache.env".path}";
+
   # PAM supplies this to every graphical session; the token stays in the
   # user-owned sops-nix template rather than in the process environment.
   environment.sessionVariables.NIX_CONFIG =
