@@ -83,6 +83,11 @@
     [ "nix-command" "flakes" ];
   nix.settings.trusted-users = [ "root" "${config.metadata.username}" ];
 
+  # PAM supplies this to every graphical session; the token stays in the
+  # user-owned sops-nix template rather than in the process environment.
+  environment.sessionVariables.NIX_CONFIG =
+    "!include ${config.metadata.homeDir}/.config/sops-nix/secrets/rendered/nix-auth.conf";
+
   virtualisation.docker.enable = true;
 
   system.stateVersion = "24.05";
