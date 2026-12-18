@@ -13,5 +13,5 @@ in {
 
   services.ipp-usb.enable = true;
 
-  environment.systemPackages = [ pkgs.xsane pkgs.simple-scan scan-image ];
+  environment.systemPackages = [ pkgs.simple-scan scan-image ];
 }

@@ -21,17 +21,17 @@ in
             final: prev:
             let
               babashka-unwrapped = prev.babashka-unwrapped.overrideAttrs (_: rec {
-                version = "1.12.218";
+                version = "1.13.232";
                 src = prev.fetchurl {
                   url = "https://github.com/babashka/babashka/releases/download/v${version}/babashka-${version}-standalone.jar";
-                  sha256 = "sha256-CEApb2noPYfRYRDTo1RBLOZELvEuxGO4HW1CB//bky8=";
+                  sha256 = "sha256-O7uo2PU+UdTVyqhQkvauOdGdoo/hbOckTJUIDPVgRMA=";
                 };
               });
               clojureToolsBabashka = prev.babashka.clojure-tools.overrideAttrs (old: rec {
-                version = "1.12.4.1618";
+                version = "1.12.8.1686";
                 src = prev.fetchurl {
                   url = "https://github.com/clojure/brew-install/releases/download/${version}/clojure-tools-${version}.tar.gz";
-                  sha256 = "sha256-E3adptY6mN6yAkN4rhpk5O4hGsEDU0DfynppRMQc3iE=";
+                  sha256 = "sha256-BhVHbJ5PNiEhaWU7cCOpqXAxM8MsmNOGsYe/sMj40Fk=";
                 };
               });
             in
