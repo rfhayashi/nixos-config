@@ -78,7 +78,7 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec ${pkgs.alacritty}/bin/alacritty
+bindsym $mod+Return exec alacritty
 
 # start the browser
 bindsym $mod+Shift+Return exec ${pkgs.chromium}/bin/chromium
